@@ -16,7 +16,7 @@ def main():
     if not 1 <= len(TEXT) <= 140:
         raise ValueError("entry must be 1-140 characters, got %d" % len(TEXT))
     os.makedirs("/output", exist_ok=True)
-    # Write atomically so a failed run can never leave a truncated entry.
+    # Stage the entry in a temp file first, so a crash mid-write leaves no half-written entry behind.
     fd, tmp = tempfile.mkstemp(dir="/output", prefix=".entry-", suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
